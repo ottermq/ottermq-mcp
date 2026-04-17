@@ -314,7 +314,7 @@ func (h *Handler) getMessages(ctx context.Context, req mcp.CallToolRequest) (*mc
 	if ackMode {
 		ackStr = "ack_requeue_false"
 	}
-	body := map[string]any{"count": count, "ackmode": ackStr, "encoding": "auto"}
+	body := map[string]any{"message_count": count, "ackmode": ackStr, "encoding": "auto"}
 	raw, apiError := h.c.post(ctx, "/queues/"+pathEscape(vhost)+"/"+pathEscape(queue)+"/get", body)
 	if apiError != nil {
 		return apiErr(apiError), nil
